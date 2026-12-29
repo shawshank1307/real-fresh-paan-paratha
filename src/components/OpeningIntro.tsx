@@ -36,8 +36,9 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
         gsap.set(path, { strokeDasharray: pathLen, strokeDashoffset: pathLen });
       }
 
-      gsap.set('.intro-write-real', { clipPath: 'inset(0% 82% 0% 0%)' });
-      gsap.set('.intro-write-fresh', { clipPath: 'inset(0% 100% 0% 0%)' });
+      // Use generous negative horizontal/vertical inset margins so italic Kaushan Script strokes (e.g. final "l") never clip
+      gsap.set('.intro-write-real', { clipPath: 'inset(-18% 100% -18% -6%)' });
+      gsap.set('.intro-write-fresh', { clipPath: 'inset(-18% 100% -18% -6%)' });
       gsap.set('.intro-leaf', { scale: 0.4, opacity: 0, transformOrigin: 'bottom left' });
       gsap.set('.intro-coin', { scale: 0.4, rotation: -20, opacity: 0 });
       gsap.set('.intro-sub-track', { opacity: 0.25, letterSpacing: '0.28em' });
@@ -48,11 +49,11 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
       });
       tlRef.current = tl;
 
-      // Fast, zero-blank handwritten sweep starting immediately at t=0
+      // 1. Cursive "Real" brush sweep completes 100% (well past italic "l" right swash)
       tl.to(
         '.intro-write-real',
         {
-          clipPath: 'inset(0% 0% 0% 0%)',
+          clipPath: 'inset(-18% -22% -18% -6%)',
           duration: 0.36,
           ease: 'power2.out',
         },
@@ -71,14 +72,15 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
         );
       }
 
+      // 2. "Fresh" + botanical leaves + coin settle crisply
       tl.to(
         '.intro-write-fresh',
         {
-          clipPath: 'inset(0% 0% 0% 0%)',
+          clipPath: 'inset(-18% -18% -18% -6%)',
           duration: 0.32,
           ease: 'power3.out',
         },
-        0.16,
+        0.18,
       )
         .to(
           '.intro-leaf',
@@ -124,33 +126,32 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
           0.4,
         );
 
-      // Start hero physics right as the curtain lifts cleanly around ~1.25s total
+      // 3. Brief clean view of the complete unclipped logo, then silky upward opening-curtain reveal
       tl.to(
         '.intro-stage-content',
         {
-          y: -12,
+          y: -36,
           opacity: 0,
-          duration: 0.24,
+          duration: 0.32,
           ease: 'power2.in',
         },
-        0.88,
+        0.84,
       )
         .call(
           () => {
             if (!completedRef.current) onComplete();
           },
           [],
-          0.95,
+          0.9,
         )
         .to(
           rootRef.current,
           {
-            opacity: 0,
-            scale: 1.015,
-            duration: 0.32,
-            ease: 'power2.inOut',
+            yPercent: -102,
+            duration: 0.56,
+            ease: 'power3.inOut',
           },
-          0.95,
+          0.9,
         );
     }, rootRef);
 
@@ -165,9 +166,9 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
     }
     tlRef.current?.kill();
     gsap.to(rootRef.current, {
-      opacity: 0,
-      duration: 0.16,
-      ease: 'power2.out',
+      yPercent: -102,
+      duration: 0.28,
+      ease: 'power3.inOut',
       onComplete: finishNow,
     });
   };
@@ -179,7 +180,7 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
       ref={rootRef}
       role="status"
       aria-label="Opening signature showcase for Real Fresh Paratha"
-      className="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-[#14432A] px-6 text-[#FBF5E8] will-change-[opacity,transform]"
+      className="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden border-b-4 border-[#F2B233] bg-[#14432A] px-6 text-[#FBF5E8] shadow-[0_20px_50px_rgba(29,26,23,0.38)] will-change-transform"
     >
       <div
         aria-hidden="true"
@@ -200,9 +201,10 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
 
       <div className="intro-stage-content relative z-10 flex max-w-xl flex-col items-center text-center">
         <div className="relative inline-flex flex-col items-center">
-          <div className="relative inline-flex items-baseline gap-2 sm:gap-3">
+          <div className="relative inline-flex items-baseline gap-1 sm:gap-2">
+            {/* Extra horizontal padding on cursive italic "Real" ensures the final "l" tail renders completely */}
             <span
-              className="intro-write-real inline-block text-5xl tracking-[-0.02em] sm:text-7xl"
+              className="intro-write-real inline-block px-2 text-5xl leading-[1.15] tracking-[-0.01em] sm:px-3 sm:text-7xl"
               style={{ fontFamily: 'var(--font-script)' }}
             >
               <span className="text-[#F2B233]">R</span>
@@ -215,7 +217,7 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
               <svg
                 aria-hidden="true"
                 viewBox="0 0 32 18"
-                className="pointer-events-none absolute -right-2.5 -top-4 h-5 w-8 sm:-right-3 sm:-top-5 sm:h-6 sm:w-9"
+                className="pointer-events-none absolute -right-2 -top-4 h-5 w-8 sm:-right-2.5 sm:-top-5 sm:h-6 sm:w-9"
               >
                 <path
                   className="intro-leaf"
@@ -230,7 +232,7 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
               </svg>
 
               <span
-                className="intro-write-fresh inline-block text-5xl tracking-[-0.02em] text-[#FBF5E8] sm:text-7xl"
+                className="intro-write-fresh inline-block pr-2 text-5xl leading-[1.15] tracking-[-0.02em] text-[#FBF5E8] sm:text-7xl"
                 style={{ fontFamily: 'var(--font-display)' }}
               >
                 Fresh

@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FBF5E8;
+  --color-cream: #F6E7C8;
+  --color-parchment: #EFE2C6;
+  --color-cream-muted: #DFCFAF;
+  --color-forest: #14432A;
+  --color-forest-deep: #0E311E;
+  --color-turmeric: #F2B233;
+  --color-turmeric-ink: #825300;
+  --color-chilli: #C8321E;
+  --color-chilli-hover: #AE2816;
+  --color-tawa: #1D1A17;
+  --color-tawa-muted: #4F463D;
+  --color-border-warm: #8C7A5B;
+
+  --font-display: "Yatra One", Georgia, serif;
+  --font-body: "Karla", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-tawa);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-ivory);
+    color: var(--color-tawa);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: var(--color-turmeric);
+    color: var(--color-tawa);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--color-forest);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-forest);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  /* Custom browser scrollbar matching warm parchment & signboard green */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-parchment);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-warm);
+    border: 2px solid var(--color-parchment);
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-forest);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.board-leader {
+  background-image: radial-gradient(circle, rgba(29, 26, 23, 0.35) 1px, transparent 1.2px);
+  background-position: 0 78%;
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+}
+
+.board-leader-dark {
+  background-image: radial-gradient(circle, rgba(29, 26, 23, 0.35) 1px, transparent 1.2px);
+  background-position: 0 78%;
+  background-size: 7px 2px;
+  background-repeat: repeat-x;
+}
+
+.signboard-panel {
+  background-color: var(--color-ivory);
+  color: var(--color-tawa);
+  border: 1px solid rgba(140, 122, 91, 0.48);
+}
+
+.cream-panel {
+  background-color: var(--color-cream);
+  color: var(--color-tawa);
+  border: 1px solid rgba(140, 122, 91, 0.48);
+}
+
+/* Effect 1: Layered soft shadows (3 faint warm-dark layers under hero plate, food photos, and menu board) */
+.effect-layered-shadow {
+  box-shadow:
+    0 2px 4px rgba(29, 26, 23, 0.05),
+    0 9px 20px rgba(45, 32, 16, 0.07),
+    0 22px 40px rgba(61, 41, 18, 0.09);
+}
+
+.effect-photo-shadow {
+  box-shadow:
+    0 1px 3px rgba(29, 26, 23, 0.06),
+    0 6px 14px rgba(45, 32, 16, 0.07),
+    0 14px 26px rgba(61, 41, 18, 0.08);
+}
+
+/* Effect 3: Neumorphism — exclusively on the Pure Veg filter toggle */
+.effect-veg-neumorph {
+  background-color: #EFE2C6;
+  border: 1.5px solid #8C7A5B;
+  box-shadow:
+    -3px -3px 7px rgba(255, 253, 248, 0.85),
+    3px 3px 8px rgba(130, 108, 74, 0.34);
+}
+
+.effect-veg-neumorph-on {
+  background-color: #E7D6B2;
+  border: 1.5px solid #14432A;
+  box-shadow:
+    inset 3px 3px 6px rgba(105, 86, 56, 0.34),
+    inset -3px -3px 6px rgba(255, 253, 248, 0.9);
+}
+
+/* Effect 4: Claymorphism — exclusively on small "Veg" badges */
+.effect-veg-clay {
+  background-color: #E3F1E5;
+  color: #14432A;
+  border: 1px solid rgba(20, 67, 42, 0.24);
+  box-shadow:
+    inset 2px 2px 4px rgba(255, 255, 255, 0.92),
+    inset -2px -3px 5px rgba(20, 67, 42, 0.2),
+    0 4px 10px rgba(20, 67, 42, 0.14);
+}
+
+/* Effect 5: Very light static paper grain over backgrounds ONLY */
+.paper-grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Crect x='5' y='8' width='1' height='1' fill='%238C7A5B' fill-opacity='0.22'/%3E%3Crect x='18' y='3' width='1' height='1' fill='%231D1A17' fill-opacity='0.14'/%3E%3Crect x='29' y='15' width='1' height='1' fill='%23FFFDF8' fill-opacity='0.5'/%3E%3Crect x='43' y='11' width='1' height='1' fill='%238C7A5B' fill-opacity='0.2'/%3E%3Crect x='57' y='6' width='1' height='1' fill='%231D1A17' fill-opacity='0.12'/%3E%3Crect x='11' y='26' width='1' height='1' fill='%23FFFDF8' fill-opacity='0.45'/%3E%3Crect x='24' y='33' width='1' height='1' fill='%238C7A5B' fill-opacity='0.22'/%3E%3Crect x='39' y='29' width='1' height='1' fill='%231D1A17' fill-opacity='0.13'/%3E%3Crect x='53' y='36' width='1' height='1' fill='%238C7A5B' fill-opacity='0.19'/%3E%3Crect x='7' y='47' width='1' height='1' fill='%231D1A17' fill-opacity='0.12'/%3E%3Crect x='21' y='54' width='1' height='1' fill='%23FFFDF8' fill-opacity='0.48'/%3E%3Crect x='35' y='44' width='1' height='1' fill='%238C7A5B' fill-opacity='0.22'/%3E%3Crect x='49' y='58' width='1' height='1' fill='%231D1A17' fill-opacity='0.14'/%3E%3Crect x='60' y='49' width='1' height='1' fill='%23FFFDF8' fill-opacity='0.42'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 64px 64px;
+  opacity: 0.55;
+}
+
+/* Effect 6: Warm tawa amber glow behind the hero plate only */
+.hero-tawa-glow {
+  background: radial-gradient(ellipse 72% 60% at 50% 56%,
+      rgba(242, 178, 51, 0.36) 0%,
+      rgba(232, 146, 44, 0.14) 48%,
+      rgba(251, 245, 232, 0) 76%);
+}
+
+/* Effect 12: Menu photo zoom (up to 1.05x on hover or tap) */
+.effect-menu-zoom img {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.effect-menu-zoom:hover img,
+.effect-menu-zoom:active img,
+.effect-menu-zoom[data-zoomed="true"] img {
+  transform: scale(1.05);
+}
+
+/* Effect 13: All buttons & CTA buttons sink slightly when pressed */
+[data-button-press="true"] button:not(:disabled),
+[data-button-press="true"] .btn-pressable {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+[data-button-press="true"] button:active:not(:disabled),
+[data-button-press="true"] .btn-pressable:active {
+  transform: translateY(1.5px) scale(0.985);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

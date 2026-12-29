@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-29T06:46:00Z",
+  "title": "Design System: Real Fresh Paan & Paratha",
+  "extensions": {
+    "colorMeta": {
+      "forest": {
+        "role": "primary-ground",
+        "displayName": "Forest Signboard",
+        "canonical": "#14432A",
+        "tonalRamp": [
+          "#07170E",
+          "#0E311E",
+          "#14432A",
+          "#1D5B3A",
+          "#2C734C",
+          "#4B8F67",
+          "#7EB393",
+          "#CCE2D4"
+        ]
+      },
+      "turmeric": {
+        "role": "display-accent",
+        "displayName": "Turmeric Butter Gold",
+        "canonical": "#F2B233",
+        "tonalRamp": [
+          "#3B2604",
+          "#664308",
+          "#946410",
+          "#C5891C",
+          "#F2B233",
+          "#F6C765",
+          "#FADCA0",
+          "#FDF1D6"
+        ]
+      },
+      "chilli": {
+        "role": "conversion-only",
+        "displayName": "Chilli Red",
+        "canonical": "#C8321E",
+        "tonalRamp": [
+          "#3D0D07",
+          "#6B190E",
+          "#962214",
+          "#C8321E",
+          "#DB523E",
+          "#EA7D6C",
+          "#F4B0A6",
+          "#FCE2DE"
+        ]
+      },
+      "cream": {
+        "role": "paper-and-ink",
+        "displayName": "Cream Menu Paper",
+        "canonical": "#F6E7C8",
+        "tonalRamp": [
+          "#2A241B",
+          "#4D4233",
+          "#766750",
+          "#A39175",
+          "#DFCFAF",
+          "#F6E7C8",
+          "#FAF1DC",
+          "#FFFDF8"
+        ]
+      },
+      "tawa": {
+        "role": "surface-charcoal",
+        "displayName": "Cast-Iron Tawa",
+        "canonical": "#1D1A17",
+        "tonalRamp": [
+          "#110F0D",
+          "#1D1A17",
+          "#27221E",
+          "#38312B",
+          "#524940",
+          "#75695E",
+          "#A89C90",
+          "#DED6CE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Yatra One Display",
+        "purpose": "Hero signboard statement and hand-lettered section titles (Latin + Devanagari)."
+      },
+      "body": {
+        "displayName": "Karla Tabular Body",
+        "purpose": "Owner-voiced descriptions, labels, forms, and aligned dotted-leader menu prices."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "one-shot-plate-drop",
+        "value": "Rapier rigid-body gravity -14 m/s^2 with damping 1.0–2.4",
+        "purpose": "Settles real samosas, coriander, paratha, and melting butter once with replay."
+      },
+      {
+        "name": "scrubbed-timeline",
+        "value": "GSAP ScrollTrigger scrub 0.4–0.5 synced with Lenis",
+        "purpose": "Drives the story rail and gentle +-8px photo wall depth when reduced motion is off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Order Primary CTA",
+      "kind": "button",
+      "refersTo": "button-order",
+      "description": "Exclusive chilli-red conversion action for delivery and pickup.",
+      "html": "<button class=\"ds-btn-order\" type=\"button\">Order Now</button>",
+      "css": ".ds-btn-order { min-height: 48px; padding: 12px 28px; border: 0; border-radius: 6px; background: #C8321E; color: #FFF8EB; font-family: Karla, sans-serif; font-weight: 700; font-size: 16px; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-order:hover { background: #AE2816; } .ds-btn-order:focus-visible { outline: 2px solid #F2B233; outline-offset: 2px; }"
+    },
+    {
+      "name": "Menu Board Secondary Button",
+      "kind": "button",
+      "refersTo": "button-board",
+      "description": "Charcoal secondary CTA for menu jump and plate replay.",
+      "html": "<a class=\"ds-btn-board\" href=\"#menu\">See Menu Board</a>",
+      "css": ".ds-btn-board { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border-radius: 6px; border: 1px solid rgba(246, 231, 200, 0.45); background: #1D1A17; color: #F6E7C8; font-family: Karla, sans-serif; font-weight: 600; font-size: 16px; text-decoration: none; } .ds-btn-board:hover { border-color: #F2B233; color: #F2B233; } .ds-btn-board:focus-visible { outline: 2px solid #F2B233; outline-offset: 2px; }"
+    },
+    {
+      "name": "Menu Category Tab",
+      "kind": "chip",
+      "refersTo": "tab-active",
+      "description": "Hick's Law category filter switch with WAI-ARIA Tabs focus.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-tab ds-tab-active\" type=\"button\">Real Special Paratha</button><button class=\"ds-tab\" type=\"button\">All Time Favourite</button></div>",
+      "css": ".ds-tab { min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 1px solid rgba(246, 231, 200, 0.25); background: #1D1A17; color: #F6E7C8; font-family: Karla, sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; } .ds-tab:hover { border-color: #F2B233; color: #F2B233; } .ds-tab-active { border-color: #F2B233; background: #F2B233; color: #1D1A17; } .ds-tab:focus-visible { outline: 2px solid #F2B233; outline-offset: 2px; }"
+    },
+    {
+      "name": "Signboard Menu Board Card",
+      "kind": "card",
+      "refersTo": "signboard-panel",
+      "description": "Tawa-charcoal signboard panel topped by a turmeric-gold category banner.",
+      "html": "<div class=\"ds-board\"><div class=\"ds-board-head\"><span>Real Special Paratha</span><span>FRESH MADE</span></div><div class=\"ds-board-row\"><span>Aloo Pyaz Paratha (2 pcs)</span><span class=\"ds-dots\"></span><span>$15.40 | $17.90</span></div></div>",
+      "css": ".ds-board { border-radius: 8px; overflow: hidden; background: #1D1A17; border: 1px solid rgba(242, 178, 51, 0.32); color: #F6E7C8; font-family: Karla, sans-serif; } .ds-board-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #F2B233; color: #1D1A17; font-family: 'Yatra One', Georgia, serif; font-size: 22px; } .ds-board-row { display: flex; align-items: baseline; gap: 10px; padding: 14px 20px; font-weight: 600; font-variant-numeric: tabular-nums; } .ds-dots { flex: 1; border-bottom: 2px dotted rgba(246, 231, 200, 0.35); }"
+    },
+    {
+      "name": "Cream Paper Input",
+      "kind": "input",
+      "refersTo": "cream-panel",
+      "description": "Catering enquiry input resting on warm cream signboard paper.",
+      "html": "<label class=\"ds-label\">Your name<input class=\"ds-input\" type=\"text\" value=\"Priya Sharma\" /></label>",
+      "css": ".ds-label { display: block; padding: 12px; background: #F6E7C8; color: #1D1A17; font-family: Karla, sans-serif; font-size: 14px; font-weight: 700; border-radius: 6px; } .ds-input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(29, 26, 23, 0.3); background: #FFFDF8; color: #1D1A17; font-size: 16px; } .ds-input:focus-visible { outline: 2px solid #F2B233; outline-offset: 2px; }"
+    },
+    {
+      "name": "Signboard Top Nav Link",
+      "kind": "nav",
+      "refersTo": "button-board",
+      "description": "Chunked navigation links with 44px touch clearance.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#menu\">Menu</a><a href=\"#story\">Our Story</a><a href=\"#kitchen\">Kitchen</a><a href=\"#visit\">Visit</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 20px; padding: 10px 16px; background: #14432A; } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; color: #F6E7C8; font-family: Karla, sans-serif; font-weight: 500; text-decoration: none; } .ds-nav a:hover { color: #F2B233; } .ds-nav a:focus-visible { outline: 2px solid #F2B233; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Station Street Signboard",
+    "overview": "This design system draws directly from the painted green shop signboard, steel snack counters, hot cast-iron tawa, and laminated counter menu boards inside Real Fresh Paan & Paratha at 44 Station Street, Wentworthville. Rather than imitating a muted cream fine-dining restaurant or a generic neon template, deep leafy green owns the wall, turmeric gold carries hand-lettered headings, matte tawa charcoal frames dishes and boards, and chilli red is held strictly for ordering actions.\n\nEvery texture and visual proof element comes from real photography inside the Wentworthville shop, anchored by a physical 3D plate-and-tawa opening where genuine samosa and paratha cutouts land, bounce, steam, and melt butter before giving way to an immediately scannable shop menu board.",
+    "keyCharacteristics": [
+      "Deep forest green ground (#14432A / #0E311E) paired with matte tawa charcoal (#1D1A17) and warm cream menu panels (#F6E7C8)",
+      "Single signboard display face (Yatra One) supporting both Latin and Devanagari paired with humanist Karla tabular pricing",
+      "Strict Von Restorff isolation reserving #C8321E chilli red exclusively for Order CTAs",
+      "Authentic cropped shop photography and zero AI-generated food imagery, glassmorphism, or decorative emojis"
+    ],
+    "rules": [
+      {
+        "name": "The Single Red Rule",
+        "body": "Never spend #C8321E chilli red on badges, decorative borders, status pills, or secondary buttons; keep red strictly bound to ordering actions.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Ledger Rule",
+        "body": "Menu prices, hours, and phone digits always use tabular-nums beside dotted leaders so multi-column board figures align cleanly down the page.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep #C8321E chilli red strictly on Order triggers across desktop, mobile dock, and delivery links.",
+      "Do source every food and shop photograph exclusively from verified assets under /public/assets/.",
+      "Do label any unverified historical dates or counter-only drink prices transparently with explicit placeholders.",
+      "Do maintain >=44px (48px on mobile CTAs) touch heights and 2px solid #F2B233 keyboard focus outlines."
+    ],
+    "donts": [
+      "Don't place kickers or eyebrows above headings (h1, h2, h3).",
+      "Don't use Inter, purple gradients, frosted glass cards, glowing blobs, emoji icons, or stock food imagery.",
+      "Don't hide content behind endless opacity scroll fade-ins or run distracting infinite looping animations.",
+      "Don't simulate fake checkouts, fabricated star ratings, or countdown urgency banners."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "8bf869e97fc7bf4421216183e5d58d21415162ccfe242f7ca954c6284d014249"
+  }
+}

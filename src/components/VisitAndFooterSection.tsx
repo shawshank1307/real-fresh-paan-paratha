@@ -166,55 +166,59 @@ export const VisitAndFooterSection: React.FC = () => {
               </div>
 
               <div className="overflow-hidden rounded-md border border-[#8C7A5B]/55 bg-[#FBF5E8]">
-                <svg
-                  viewBox="0 0 480 210"
-                  role="img"
-                  aria-label="Street map around 44 Station Street, Wentworthville NSW 2145 near Wentworthville Station and Dunmore Street"
-                  className="block h-48 w-full"
+                <a
+                  href={SHOP_INFO.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open satellite location map for Real Fresh Paratha, 44 Station Street, Wentworthville NSW 2145 on Google Maps"
+                  className="group relative block w-full overflow-hidden bg-[#1D1A17]"
+                  style={{ aspectRatio: '960 / 440' }}
                 >
-                  <rect width="480" height="210" fill="#FBF5E8" />
-                  <line x1="0" y1="36" x2="480" y2="36" stroke="#C9DACF" strokeWidth="10" />
-                  <line x1="0" y1="36" x2="480" y2="36" stroke="#14432A" strokeOpacity="0.45" strokeDasharray="8 6" strokeWidth="2" />
-                  <rect x="190" y="18" width="128" height="22" rx="3" fill="#14432A" />
-                  <text x="254" y="33" textAnchor="middle" fill="#FBF5E8" fontSize="11" fontWeight="700" fontFamily="Karla, sans-serif">
-                    Wentworthville Station
-                  </text>
+                  <img
+                    src="./assets/shop/station-st-satellite.jpg"
+                    alt="Aerial satellite view of Real Fresh Paratha at 44 Station Street, Wentworthville NSW 2145 and Station Street"
+                    loading="lazy"
+                    className="block h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1D1A17]/35 via-transparent to-transparent"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-2.5 top-2.5 rounded bg-[#14432A]/90 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#FBF5E8] shadow-sm"
+                  >
+                    Satellite View
+                  </span>
 
-                  <line x1="20" y1="88" x2="460" y2="88" stroke="#E4D4B5" strokeWidth="16" />
-                  <text x="34" y="92" fill="#4F463D" fontSize="11" fontWeight="700" fontFamily="Karla, sans-serif">
-                    Dunmore St
-                  </text>
-
-                  <line x1="360" y1="54" x2="360" y2="195" stroke="#E4D4B5" strokeWidth="12" />
-                  <text x="372" y="160" fill="#4F463D" fontSize="11" fontWeight="700" fontFamily="Karla, sans-serif">
-                    Lane St
-                  </text>
-
-                  <line x1="220" y1="46" x2="220" y2="205" stroke="#DFC89D" strokeWidth="24" />
-                  <line x1="220" y1="46" x2="220" y2="205" stroke="#825300" strokeOpacity="0.55" strokeDasharray="5 5" strokeWidth="1.5" />
-                  <text x="148" y="178" fill="#1D1A17" fontSize="12" fontWeight="700" fontFamily="Karla, sans-serif">
-                    Station St
-                  </text>
-
-                  <circle cx="220" cy="132" r="18" fill="#F2B233" fillOpacity="0.35" />
-                  <circle cx="220" cy="132" r="8" fill="#C8321E" stroke="#FBF5E8" strokeWidth="2.5" />
-                  <rect x="242" y="114" width="194" height="38" rx="4" fill="#FBF5E8" stroke="#14432A" strokeWidth="1.4" />
-                  <text x="252" y="130" fill="#14432A" fontSize="12" fontWeight="700" fontFamily="Karla, sans-serif">
-                    Real Fresh Paratha · 44 Station St
-                  </text>
-                  <text x="252" y="145" fill="#4F463D" fontSize="10.5" fontFamily="Karla, sans-serif">
-                    -33.8087°, 150.9721° · NSW 2145
-                  </text>
-                </svg>
+                  {/* Exact centered location pin at -33.8087, 150.9721 + beside label */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                  >
+                    <span className="relative flex h-5 w-5 items-center justify-center">
+                      <span className="absolute h-8 w-8 rounded-full bg-[#F2B233]/45" />
+                      <span className="relative h-4 w-4 rounded-full border-2 border-[#FFFDF8] bg-[#C8321E] shadow-md" />
+                      <span className="absolute left-6 top-1/2 -translate-y-1/2 whitespace-nowrap rounded border border-[#14432A] bg-[#FBF5E8]/95 px-2.5 py-1 text-left shadow-md">
+                        <span className="block text-xs font-bold leading-tight text-[#14432A]">
+                          Real Fresh Paratha · 44 Station St
+                        </span>
+                        <span className="block text-[10px] leading-tight text-[#4F463D]">
+                          Wentworthville NSW 2145
+                        </span>
+                      </span>
+                    </span>
+                  </span>
+                </a>
                 <div className="flex items-center justify-between border-t border-[#8C7A5B]/35 bg-[#EFE2C6] px-3.5 py-1 text-xs text-[#4F463D]">
-                  <span>Short walk from Wentworthville Station</span>
+                  <span>Satellite view · Short walk from Wentworthville Station</span>
                   <a
-                    href="https://www.openstreetmap.org/?mlat=-33.808681&mlon=150.97208#map=17/-33.808681/150.97208"
+                    href={SHOP_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex min-h-[44px] items-center px-2 font-bold text-[#14432A] underline hover:text-[#825300]"
                   >
-                    Open map
+                    Open Google Maps
                   </a>
                 </div>
               </div>

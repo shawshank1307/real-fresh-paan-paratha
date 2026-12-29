@@ -1251,14 +1251,14 @@ const StaticHeroFallback: React.FC<{ layeredShadows: boolean }> = ({ layeredShad
   >
     <figure className={`m-0 overflow-hidden rounded-lg border border-[#8C7A5B]/45 ${layeredShadows ? 'effect-photo-shadow' : ''}`}>
       <img
-        src="/assets/dishes/samosa-plate-poster.jpg"
+        src="./assets/dishes/samosa-plate-poster.jpg"
         alt="Fresh crisp samosas with coriander garnish on a serving plate"
         className="aspect-[4/3] h-full w-full object-cover"
       />
     </figure>
     <figure className={`m-0 overflow-hidden rounded-lg border border-[#8C7A5B]/45 ${layeredShadows ? 'effect-photo-shadow' : ''}`}>
       <img
-        src="/assets/dishes/paratha-plate-butter.jpg"
+        src="./assets/dishes/paratha-plate-butter.jpg"
         alt="Hot stuffed paratha topped with melting butter, raita and curry"
         className="aspect-[4/3] h-full w-full object-cover"
       />

@@ -69,7 +69,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     id: 'parathas',
     title: 'Real Special Paratha',
     subtitle: 'Rolled fresh, cooked on the hot tawa. Two pieces per serve with raita or any curry.',
-    photo: '/assets/dishes/stuffed-paratha-tray.jpg',
+    photo: './assets/dishes/stuffed-paratha-tray.jpg',
     photoAlt: 'Fresh stuffed paratha served in tray with butter pat, pickle, green chilli, red onion and raita',
     columnLabels: ['With Raita', 'With Any Curry'],
     items: [
@@ -79,7 +79,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         price: '$15.40',
         priceSecondary: '$17.90',
         bestSeller: true,
-        image: '/assets/dishes/paratha-plate-butter.jpg',
+        image: './assets/dishes/paratha-plate-butter.jpg',
         note: 'Spiced potato and red onion stuffed flat-bread served with raita or curry.',
       },
       {
@@ -118,7 +118,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         id: 'plain-paratha',
         name: 'Plain Paratha (2 pc)',
         price: '$5.90',
-        image: '/assets/dishes/tawa-roti-stack.jpg',
+        image: './assets/dishes/tawa-roti-stack.jpg',
       },
     ],
   },
@@ -126,7 +126,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     id: 'favourites',
     title: 'All Time Favourite',
     subtitle: 'Hot from the fry station and snack counter — served with mint and tamarind chutneys.',
-    photo: '/assets/dishes/street-food-platter.jpg',
+    photo: './assets/dishes/street-food-platter.jpg',
     photoAlt: 'Samosa, kachori, vada pav, bread pakoda and mirchi pakoda platter with chutneys',
     items: [
       {
@@ -134,7 +134,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         name: 'Samosa',
         price: '$2.90',
         bestSeller: true,
-        image: '/assets/dishes/samosa-chutney-plate.jpg',
+        image: './assets/dishes/samosa-chutney-plate.jpg',
         note: 'Crisp hand-folded pastry filled with spiced potato and peas.',
       },
       {
@@ -142,7 +142,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         name: 'Vada Pav',
         price: '$5.90',
         bestSeller: true,
-        image: '/assets/dishes/vada-pav-platter.jpg',
+        image: './assets/dishes/vada-pav-platter.jpg',
         note: 'Hot potato vada tucked into soft pav with green and tamarind chutneys.',
       },
       {
@@ -154,13 +154,13 @@ export const MENU_GROUPS: MenuGroup[] = [
         id: 'kachori',
         name: 'Kachori',
         price: '$5.90',
-        image: '/assets/dishes/kachori-bonda-tray.jpg',
+        image: './assets/dishes/kachori-bonda-tray.jpg',
       },
       {
         id: 'potato-bonda',
         name: 'Potato Bonda (2 pc)',
         price: '$4.90',
-        image: '/assets/dishes/potato-bonda.jpg',
+        image: './assets/dishes/potato-bonda.jpg',
       },
       {
         id: 'aloo-tikki',
@@ -183,7 +183,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     id: 'chataka',
     title: 'Real Fresh Chataka',
     subtitle: 'Live pani puri counter and fresh street chaat finished to your spice level.',
-    photo: '/assets/dishes/chaat-spread.jpg',
+    photo: './assets/dishes/chaat-spread.jpg',
     photoAlt: 'Pani puri, dahi bhalla, papdi chaat and Bombay bhel served fresh',
     items: [
       {
@@ -191,7 +191,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         name: 'Pani Puri (8 pc) Live',
         price: '$5.90',
         bestSeller: true,
-        image: '/assets/dishes/pani-puri-bowl.jpg',
+        image: './assets/dishes/pani-puri-bowl.jpg',
         note: 'Served fresh at the live panipuri counter — mild or extra spicy.',
       },
       {
@@ -205,7 +205,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         id: 'takeaway-pani-puri',
         name: 'Takeaway Pani Puri (16 pc)',
         price: '$11.90',
-        image: '/assets/dishes/pani-puri-takeaway.jpg',
+        image: './assets/dishes/pani-puri-takeaway.jpg',
       },
       {
         id: 'dahi-puri',
@@ -253,7 +253,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     id: 'thali',
     title: 'Thali (Combo) & Curry Box',
     subtitle: 'Homestyle vegetarian curries paired with fresh tawa roti, plain paratha or steamed rice.',
-    photo: '/assets/dishes/thali-combo-plate.png',
+    photo: './assets/dishes/thali-combo-plate.png',
     photoAlt: 'Steel thali combo with two curries, tawa roti, steamed rice, pickle, salad and gulab jamun',
     items: [
       {
@@ -261,7 +261,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         name: 'Any 2 Curry with 4 Roti',
         price: '$15.40',
         bestSeller: true,
-        image: '/assets/dishes/curry-rice-box.jpg',
+        image: './assets/dishes/curry-rice-box.jpg',
       },
       {
         id: 'thali-2-curry-2-roti-rice',
@@ -298,7 +298,7 @@ export const MENU_GROUPS: MenuGroup[] = [
         id: 'curry-rice-m',
         name: 'Any Curry with Rice (M)',
         price: '$9.40',
-        image: '/assets/dishes/chole-bowl.jpg',
+        image: './assets/dishes/chole-bowl.jpg',
       },
       {
         id: 'curry-rice-l',
@@ -316,7 +316,7 @@ export const MENU_GROUPS: MenuGroup[] = [
     id: 'drinks-sweets',
     title: 'Chai, Lassi, Falooda & Sweets',
     subtitle: 'Made at the front drink and dessert counter — check in shop or on Uber Eats for today’s price.',
-    photo: '/assets/dishes/masala-chai-cup.jpg',
+    photo: './assets/dishes/masala-chai-cup.jpg',
     photoAlt: 'Hot masala chai in a kraft cup served on the counter',
     items: [
       {
@@ -324,14 +324,14 @@ export const MENU_GROUPS: MenuGroup[] = [
         name: 'Masala Chai',
         priceLabel: 'Price confirmed at counter',
         bestSeller: true,
-        image: '/assets/dishes/masala-chai-cup.jpg',
+        image: './assets/dishes/masala-chai-cup.jpg',
         note: 'Spiced milk tea brewed fresh through the day from 6:30 am.',
       },
       {
         id: 'butter-mango-lassi',
         name: 'Butter Lassi / Mango Lassi',
         priceLabel: 'Price confirmed at counter',
-        image: '/assets/dishes/raita-chaas-cup.jpg',
+        image: './assets/dishes/raita-chaas-cup.jpg',
         note: 'Served chilled in Real Fresh takeaway cups.',
       },
       {
@@ -367,7 +367,7 @@ export const STORY_TIMELINE: StoryEntry[] = [
     tag: 'Owner Note Placeholder',
     heading: 'How the Kitchen Started',
     body: '[Placeholder — Founding date, family background, and why the owners opened on Station Street to be filled in directly with the Real Fresh Paan & Paratha team. No dates or backstory invented.]',
-    photo: '/assets/shop/storefront-window.jpg',
+    photo: './assets/shop/storefront-window.jpg',
     photoAlt: 'Front dining room looking out onto Station Street in Wentworthville',
     isPlaceholder: true,
   },
@@ -376,7 +376,7 @@ export const STORY_TIMELINE: StoryEntry[] = [
     tag: '6:30 am Daily',
     heading: 'First On the Tawa',
     body: 'Doors open at 6:30 every morning for early chai, crisp samosas, and fresh whole-wheat parathas pressed onto the hot plate with real butter, raita, pickle and red onion.',
-    photo: '/assets/dishes/stuffed-paratha-tray.jpg',
+    photo: './assets/dishes/stuffed-paratha-tray.jpg',
     photoAlt: 'Fresh stuffed paratha served in tray with butter, pickle, chilli, onion and raita',
   },
   {
@@ -384,7 +384,7 @@ export const STORY_TIMELINE: StoryEntry[] = [
     tag: 'Station Street Counter',
     heading: '“Bhaiya Thoda Aur Teekha Dena”',
     body: 'Inside 44 Station Street, the live panipuri counter sits right beside the hot snack trays so regulars call out how spicy they want every batch.',
-    photo: '/assets/shop/live-panipuri-counter.jpg',
+    photo: './assets/shop/live-panipuri-counter.jpg',
     photoAlt: 'Live Panipuri counter inside Real Fresh Paratha showing Hindi signboard and menu screens',
   },
   {
@@ -392,7 +392,7 @@ export const STORY_TIMELINE: StoryEntry[] = [
     tag: 'Until 11:00 pm – 11:30 pm',
     heading: '100% Pure Vegetarian, All Day Long',
     body: 'From quick afternoon vada pav plates to late-night family thali combos on Friday and Saturday evenings, every dish stays 100% vegetarian.',
-    photo: '/assets/shop/counter-station-st.jpg',
+    photo: './assets/shop/counter-station-st.jpg',
     photoAlt: 'Stainless hot food display counter packed with samosas, pakodas and hot curries',
   },
 ];
@@ -400,49 +400,49 @@ export const STORY_TIMELINE: StoryEntry[] = [
 export const KITCHEN_GLIMPSES: KitchenPhoto[] = [
   {
     id: 'panipuri-bar',
-    src: '/assets/shop/live-panipuri-counter.jpg',
+    src: './assets/shop/live-panipuri-counter.jpg',
     alt: 'Real Fresh live panipuri counter and glowing digital menu wall inside 44 Station St',
     caption: 'Live panipuri counter & menu wall at 44 Station St',
     span: 'tall',
   },
   {
     id: 'hot-bain-marie',
-    src: '/assets/shop/curry-bain-marie.jpg',
+    src: './assets/shop/curry-bain-marie.jpg',
     alt: 'Hot vegetarian curries simmering in stainless steel bain-marie trays',
     caption: 'Chole, paneer & dal simmering for Thali boxes',
     span: 'standard',
   },
   {
     id: 'snack-trays',
-    src: '/assets/shop/hot-snacks-tray.jpg',
+    src: './assets/shop/hot-snacks-tray.jpg',
     alt: 'Freshly fried samosas, bread pakodas, kachoris and mirchi pakodas in counter trays',
     caption: 'Fresh samosas, kachoris & pakodas off the fryer',
     span: 'standard',
   },
   {
     id: 'bain-marie-station',
-    src: '/assets/shop/counter-station-st.jpg',
+    src: './assets/shop/counter-station-st.jpg',
     alt: 'Hot snack trays and curry warmers looking out toward Station Street',
     caption: 'Looking out to Station St from the snack counter',
     span: 'wide',
   },
   {
     id: 'marigold-wall',
-    src: '/assets/shop/dining-marigolds.jpg',
+    src: './assets/shop/dining-marigolds.jpg',
     alt: 'Marigold garlands and street food posters lining the Wentworthville dining room',
     caption: 'Marigold garlands along the Station Street wall',
     span: 'standard',
   },
   {
     id: 'counter-smile',
-    src: '/assets/shop/team-counter.jpg',
+    src: './assets/shop/team-counter.jpg',
     alt: 'Team member welcoming guests behind the Real Fresh service counter',
     caption: 'Counter pickup & walk-in service',
     span: 'standard',
   },
   {
     id: 'drinks-counter',
-    src: '/assets/shop/counter-wide.jpg',
+    src: './assets/shop/counter-wide.jpg',
     alt: 'Wide view of snack display, cake counter and menu boards inside the shop',
     caption: 'Full snack bar, cake fridge & Station St entrance',
     span: 'wide',

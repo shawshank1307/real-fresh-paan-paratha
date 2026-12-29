@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# Real Fresh Paan & Paratha — Demo Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Live Demo Link:** https://shawshank1307.github.io/real-fresh-paan-paratha/
 
-Currently, two official plugins are available:
+> **Demo concept** website designed and built for **Real Fresh Paan & Paratha** — 44 Station Street, Wentworthville NSW 2145.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Quick Copy URL
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+https://shawshank1307.github.io/real-fresh-paan-paratha/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Highlights
+
+- **Signature Opening Intro**: GSAP brushstroke reveal with golden underline flourish and `Kaushan Script` + `Yatra One` + `Karla` typography.
+- **Interactive 3D Hero (`react-three-fiber`, `drei`, `react-three-rapier`)**: Procedural 3D Punjabi samosas falling and bouncing onto a ceramic plate with coriander sprig, steam wisps, and a buttered tawa paratha.
+- **Shop Menu Board & Real Photos**: 100% pure vegetarian menu organized for quick scanning (`Real Special Paratha`, `All Time Favourite`, `Real Fresh Chataka`, `Thali (Combo)`, `Drinks & Sweets`) using verified photography under `public/assets/`.
+- **Our Story, Kitchen Glimpses & Visit**: Timeline, staggered photo wall, Station Street address, shop hours, Uber Eats / DoorDash order drawer, and catering inquiry.
+- **Controlled Effects Config**: Individual toggles in `src/config/effectsConfig.ts` with `prefers-reduced-motion` and mobile performance guards.
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+npm run build
+```

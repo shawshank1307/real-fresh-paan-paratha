@@ -233,7 +233,7 @@ export const MenuBoardSection: React.FC<MenuBoardSectionProps> = ({ onOpenOrder 
     <section
       id="menu"
       aria-labelledby="menu-heading"
-      className="relative overflow-hidden border-b border-[#8C7A5B]/35 bg-[#F6E7C8] py-14 sm:py-20"
+      className="relative overflow-hidden border-b border-[#8C7A5B]/35 bg-[#EEDBB1]/45 py-14 sm:py-20"
     >
       {flags.paperGrainBackground && (
         <div aria-hidden="true" className="paper-grain-layer pointer-events-none absolute inset-0 z-0" />

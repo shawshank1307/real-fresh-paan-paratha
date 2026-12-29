@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu as MenuIcon, X } from 'lucide-react';
 import { SHOP_INFO } from '../data/shopData';
+import { BrandLogo } from './BrandLogo';
 
 interface NavbarProps {
   onOpenOrder: () => void;
@@ -34,14 +35,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenOrder, onNavigateSection }
           <a
             href="#top"
             onClick={(e) => handleLinkClick(e, '#top')}
-            className="flex min-h-[44px] items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-[#14432A]"
+            className="flex min-h-[44px] items-center py-0.5 focus-visible:outline-2 focus-visible:outline-[#14432A]"
             aria-label={`${SHOP_INFO.name} home`}
           >
-            <img
-              src="/assets/logo/real-fresh-logo.png"
-              alt="Real Fresh Paratha logo"
-              className="h-10 w-auto shrink-0 object-contain sm:h-11"
-            />
+            <BrandLogo variant="header" />
           </a>
           <span className="inline-flex shrink-0 items-center rounded border border-[#8C7A5B]/60 bg-[#EFE2C6] px-2 py-0.5 text-xs font-semibold tracking-wide text-[#14432A]">
             Demo concept

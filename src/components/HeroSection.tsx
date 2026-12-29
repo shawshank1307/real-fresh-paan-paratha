@@ -67,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden border-b border-[#8C7A5B]/35 bg-[#FBF5E8] pb-10 pt-3 sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-12"
+      className="relative overflow-hidden border-b border-[#8C7A5B]/35 bg-transparent pb-10 pt-3 sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-12"
     >
       {flags.paperGrainBackground && (
         <div aria-hidden="true" className="paper-grain-layer pointer-events-none absolute inset-0 z-0" />

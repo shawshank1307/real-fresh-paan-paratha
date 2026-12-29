@@ -4,8 +4,6 @@ Every shipping image under `public/assets/` is derived strictly from verified sh
 
 | Shipping File | Origin Source | Notes |
 |---|---|---|
-| `logo/real-fresh-logo.png` | Uploaded laminated menu (`media_1798523633192_557ccd20.jpg`) | Clean alpha-matted Real Fresh Paratha sticker badge |
-| `logo/real-fresh-paan-paratha-badge.png` | Uploaded shop menu (`media_1798523691055_1757fa2f.jpg`) | Real Fresh Paan & Paratha badge with tagline |
 | `dishes/paratha-plate-butter.jpg` | Uploaded menu board (`media_1798523621366_fbf1e9be.jpg`) | Cropped paratha plate with butter, raita and curry |
 | `dishes/street-food-platter.jpg` | Uploaded menu board (`media_1798523621366_fbf1e9be.jpg`) | Cropped snack platter with 3 chutneys |
 | `dishes/thali-combo-plate.png` | Uploaded menu board (`media_1798523621366_fbf1e9be.jpg`) | Circular alpha-cropped steel thali combo |

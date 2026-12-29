@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { SHOP_INFO } from '../data/shopData';
+import { BrandLogo } from './BrandLogo';
 
 interface OpeningIntroProps {
   enabled: boolean;
@@ -19,12 +20,12 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
 
     const exitTimer = window.setTimeout(() => {
       setPhase('exit');
-    }, 1150);
+    }, 1200);
 
     const doneTimer = window.setTimeout(() => {
       setPhase('done');
       onComplete();
-    }, 1620);
+    }, 1680);
 
     return () => {
       window.clearTimeout(exitTimer);
@@ -43,16 +44,17 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
     <div
       role="status"
       aria-label="Opening Real Fresh Paan and Paratha showcase"
-      className={`fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#14432A] px-6 text-[#FBF5E8] transition-all duration-[460ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-[#14432A] px-6 text-[#FBF5E8] transition-all duration-[460ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         phase === 'exit' ? '-translate-y-full opacity-95' : 'translate-y-0 opacity-100'
       }`}
     >
+      {/* Subtle warm radial + blossom pink rim highlight on intro curtain */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 48%, rgba(242, 178, 51, 0.16) 0%, rgba(20, 67, 42, 0) 58%)',
+            'radial-gradient(circle at 50% 45%, rgba(242, 178, 51, 0.16) 0%, rgba(244, 114, 150, 0.08) 38%, rgba(20, 67, 42, 0) 64%)',
         }}
       />
 
@@ -64,25 +66,25 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
         Skip intro
       </button>
 
-      <div className="relative z-10 flex max-w-lg flex-col items-center text-center">
-        <div className="rounded-xl border border-[#F2B233]/45 bg-[#FBF5E8] px-5 py-3 shadow-sm">
-          <img
-            src="/assets/logo/real-fresh-logo.png"
-            alt="Real Fresh Paan & Paratha"
-            className="h-14 w-auto object-contain sm:h-16"
-          />
+      <div className="relative z-10 flex max-w-xl flex-col items-center text-center">
+        <div className="rounded-2xl border border-[#F2B233]/40 bg-[#0E311E]/75 px-7 py-5 sm:px-10 sm:py-6">
+          <BrandLogo variant="intro" />
         </div>
+
+        <p className="m-0 mt-5 text-sm font-medium italic text-[#F6E7C8] sm:text-base">
+          {SHOP_INFO.tagline}
+        </p>
 
         <div
           aria-hidden="true"
-          className="mt-6 h-[2px] w-28 origin-center bg-[#F2B233]"
+          className="mt-4 h-[2px] w-24 origin-center bg-[#F2B233]"
         />
 
-        <p className="m-0 mt-5 font-display text-3xl tracking-[-0.02em] text-[#F2B233] sm:text-4xl">
+        <p className="m-0 mt-4 font-display text-2xl tracking-[-0.015em] text-[#F2B233] sm:text-3xl">
           44 Station Street · Wentworthville
         </p>
 
-        <p className="m-0 mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#F6E7C8]">
+        <p className="m-0 mt-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6E7C8]">
           {SHOP_INFO.dietaryBadge} · Off the Tawa Since 6:30 am
         </p>
       </div>

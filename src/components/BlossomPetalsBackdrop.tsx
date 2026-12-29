@@ -5,7 +5,7 @@ interface BlossomPetalsBackdropProps {
   isPhone: boolean;
 }
 
-interface Petal {
+interface BlossomParticle {
   x: number;
   y: number;
   size: number;
@@ -16,12 +16,22 @@ interface Petal {
   swayPhase: number;
   swayAmp: number;
   opacity: number;
-  kind: 'petal' | 'leaf';
+  kind: 'petal' | 'flower' | 'leaf';
   color: string;
+  innerColor: string;
 }
 
-const PETAL_COLORS = ['#EFA89A', '#F4C1AC', '#F2BE5C', '#F7D2BE'] as const;
-const LEAF_COLORS = ['#7FA47B', '#678C65', '#9AB890'] as const;
+const PINK_PETALS = [
+  { main: '#F47296', inner: '#FBC7D6' },
+  { main: '#F68DAB', inner: '#FDE0E9' },
+  { main: '#EA638C', inner: '#F8B1C6' },
+  { main: '#F9ADC2', inner: '#FFF0F5' },
+] as const;
+
+const SPRING_LEAVES = [
+  { main: '#579253', inner: '#89BF80' },
+  { main: '#6CA663', inner: '#A1D197' },
+] as const;
 
 export const BlossomPetalsBackdrop: React.FC<BlossomPetalsBackdropProps> = ({
   enabled,
@@ -51,52 +61,105 @@ export const BlossomPetalsBackdrop: React.FC<BlossomPetalsBackdropProps> = ({
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    const count = isPhone ? 10 : 20;
-    const spawnPetal = (randomY: boolean): Petal => {
-      const isLeaf = Math.random() < 0.34;
+    const count = isPhone ? 18 : 36;
+    const spawn = (randomY: boolean): BlossomParticle => {
+      const roll = Math.random();
+      const kind: BlossomParticle['kind'] =
+        roll < 0.62 ? 'petal' : roll < 0.8 ? 'flower' : 'leaf';
+      const swatch =
+        kind === 'leaf'
+          ? SPRING_LEAVES[Math.floor(Math.random() * SPRING_LEAVES.length)]
+          : PINK_PETALS[Math.floor(Math.random() * PINK_PETALS.length)];
+
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -24 - Math.random() * 60,
-        size: isLeaf ? 6 + Math.random() * 4.5 : 5.5 + Math.random() * 4.5,
-        speedY: 22 + Math.random() * 24,
-        speedX: (Math.random() - 0.35) * 14,
+        y: randomY ? Math.random() * height : -28 - Math.random() * 80,
+        size:
+          kind === 'flower'
+            ? 8.5 + Math.random() * 4.5
+            : kind === 'leaf'
+              ? 8 + Math.random() * 5
+              : 8.5 + Math.random() * 6,
+        speedY: 24 + Math.random() * 26,
+        speedX: 6 + (Math.random() - 0.35) * 16,
         angle: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 1.4,
         swayPhase: Math.random() * Math.PI * 2,
-        swayAmp: 10 + Math.random() * 14,
-        opacity: 0.36 + Math.random() * 0.24,
-        kind: isLeaf ? 'leaf' : 'petal',
-        color: isLeaf
-          ? LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
-          : PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+        swayAmp: 14 + Math.random() * 18,
+        opacity: isPhone
+          ? kind === 'flower'
+            ? 0.56 + Math.random() * 0.16
+            : 0.48 + Math.random() * 0.18
+          : kind === 'flower'
+            ? 0.68 + Math.random() * 0.2
+            : 0.62 + Math.random() * 0.24,
+        kind,
+        color: swatch.main,
+        innerColor: swatch.inner,
       };
     };
 
-    const particles: Petal[] = Array.from({ length: count }, () => spawnPetal(true));
+    const particles: BlossomParticle[] = Array.from({ length: count }, () => spawn(true));
     let lastTime = performance.now();
 
-    const drawParticle = (p: Petal, elapsedSec: number) => {
+    const drawParticle = (p: BlossomParticle, elapsedSec: number) => {
       ctx.save();
       ctx.translate(p.x, p.y);
       ctx.rotate(p.angle);
-      const tilt = 0.65 + 0.35 * Math.sin(elapsedSec * 2.2 + p.swayPhase);
-      ctx.scale(1, tilt);
+      const tumble = p.kind === 'flower' ? 0.82 + 0.18 * Math.sin(elapsedSec * 1.8 + p.swayPhase) : 0.58 + 0.42 * Math.sin(elapsedSec * 2.3 + p.swayPhase);
+      ctx.scale(1, tumble);
       ctx.globalAlpha = p.opacity;
-      ctx.fillStyle = p.color;
 
       const s = p.size;
-      ctx.beginPath();
+
       if (p.kind === 'petal') {
-        ctx.moveTo(0, -s);
-        ctx.bezierCurveTo(s * 0.85, -s * 0.45, s * 0.72, s * 0.75, 0, s * 0.95);
-        ctx.bezierCurveTo(-s * 0.72, s * 0.75, -s * 0.85, -s * 0.45, 0, -s);
+        // Notched sakura pink petal with luminous soft center highlight
+        const grad = ctx.createRadialGradient(0, s * 0.15, 1, 0, 0, s * 1.05);
+        grad.addColorStop(0, p.innerColor);
+        grad.addColorStop(1, p.color);
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.moveTo(0, s * 0.92);
+        ctx.bezierCurveTo(-s * 0.88, s * 0.58, -s * 0.9, -s * 0.45, -s * 0.26, -s * 0.95);
+        ctx.lineTo(0, -s * 0.68); // delicate sakura petal notch
+        ctx.lineTo(s * 0.26, -s * 0.95);
+        ctx.bezierCurveTo(s * 0.9, -s * 0.45, s * 0.88, s * 0.58, 0, s * 0.92);
+        ctx.closePath();
+        ctx.fill();
+      } else if (p.kind === 'flower') {
+        // Full 5-petal pink blossom rotating gently
+        for (let i = 0; i < 5; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / 5);
+          ctx.fillStyle = i % 2 === 0 ? p.color : p.innerColor;
+          ctx.beginPath();
+          ctx.ellipse(0, -s * 0.54, s * 0.34, s * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = '#F2B233';
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.2, 0, Math.PI * 2);
+        ctx.fill();
       } else {
-        ctx.moveTo(-s * 1.1, 0);
-        ctx.quadraticCurveTo(0, -s * 0.65, s * 1.1, 0);
-        ctx.quadraticCurveTo(0, s * 0.65, -s * 1.1, 0);
+        // Fresh spring green leaf with delicate central vein
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(-s * 1.15, 0);
+        ctx.quadraticCurveTo(0, -s * 0.62, s * 1.15, 0);
+        ctx.quadraticCurveTo(0, s * 0.62, -s * 1.15, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = p.innerColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.85, 0);
+        ctx.lineTo(s * 0.85, 0);
+        ctx.stroke();
       }
-      ctx.closePath();
-      ctx.fill();
+
       ctx.restore();
     };
 
@@ -116,11 +179,11 @@ export const BlossomPetalsBackdrop: React.FC<BlossomPetalsBackdropProps> = ({
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.y += p.speedY * dt;
-        p.x += (p.speedX + Math.sin(elapsedSec * 1.15 + p.swayPhase) * p.swayAmp) * dt;
+        p.x += (p.speedX + Math.sin(elapsedSec * 1.2 + p.swayPhase) * p.swayAmp) * dt;
         p.angle += p.spin * dt;
 
-        if (p.y > height + 30 || p.x < -40 || p.x > width + 40) {
-          particles[i] = spawnPetal(false);
+        if (p.y > height + 36 || p.x < -48 || p.x > width + 48) {
+          particles[i] = spawn(false);
         }
 
         drawParticle(particles[i], elapsedSec);

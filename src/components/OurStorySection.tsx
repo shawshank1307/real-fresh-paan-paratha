@@ -58,7 +58,7 @@ export const OurStorySection: React.FC = () => {
       ref={sectionRef}
       id="story"
       aria-labelledby="story-heading"
-      className="relative overflow-hidden border-b border-[#8C7A5B]/35 bg-[#FBF5E8] py-14 sm:py-20"
+      className="relative overflow-hidden border-b border-[#8C7A5B]/35 bg-transparent py-14 sm:py-20"
     >
       {flags.paperGrainBackground && (
         <div aria-hidden="true" className="paper-grain-layer pointer-events-none absolute inset-0 z-0" />

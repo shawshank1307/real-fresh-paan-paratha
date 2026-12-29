@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Clock, ExternalLink, MapPin, Phone } from 'lucide-react';
 import { useActiveEffects } from '../config/effectsConfig';
 import { SHOP_INFO } from '../data/shopData';
+import { BrandLogo } from './BrandLogo';
 
 function getSydneyOpenStatus(): { open: boolean; label: string } {
   try {
@@ -65,7 +66,7 @@ export const VisitAndFooterSection: React.FC = () => {
       <section
         id="visit"
         aria-labelledby="visit-heading"
-        className="relative overflow-hidden bg-[#FBF5E8] py-14 sm:py-20"
+        className="relative overflow-hidden bg-transparent py-14 sm:py-20"
       >
         {flags.paperGrainBackground && (
           <div aria-hidden="true" className="paper-grain-layer pointer-events-none absolute inset-0 z-0" />
@@ -350,13 +351,10 @@ export const VisitAndFooterSection: React.FC = () => {
 
       <footer className="border-t border-[#14432A]/20 bg-[#14432A] px-4 pb-24 pt-10 text-[#F6E7C8] sm:px-6 sm:pb-12">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-          <div className="flex items-center gap-4">
-            <img
-              src="/assets/logo/real-fresh-paan-paratha-badge.png"
-              alt="Real Fresh Paan & Paratha badge"
-              loading="lazy"
-              className="h-14 w-auto rounded border border-[#F6E7C8]/30 bg-[#FBF5E8] p-1 object-contain"
-            />
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-5">
+            <div className="rounded-lg border border-[#F2B233]/30 bg-[#0E311E]/75 px-3.5 py-2.5">
+              <BrandLogo variant="footer" />
+            </div>
             <div>
               <p className="m-0 font-display text-xl text-[#F2B233]">{SHOP_INFO.name}</p>
               <p className="m-0 mt-0.5 text-sm text-[#FBF5E8]">{SHOP_INFO.tagline}</p>

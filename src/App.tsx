@@ -62,7 +62,10 @@ function App() {
       if (!targetEl) return;
 
       const scrollNow = () => {
-        const y = targetId === 'top' ? 0 : targetEl.getBoundingClientRect().top + window.scrollY;
+        const y =
+          targetId === 'top'
+            ? 0
+            : Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - 104);
         if (lenisRef.current) {
           lenisRef.current.scrollTo(y, { immediate: true });
         } else {

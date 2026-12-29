@@ -1,8 +1,8 @@
-# Real Fresh Paan & Paratha — Demo Website
+# Real Fresh Paratha — Demo Website
 
 **Live Demo Link:** https://shawshank1307.github.io/real-fresh-paan-paratha/
 
-> **Demo concept** website designed and built for **Real Fresh Paan & Paratha** — 44 Station Street, Wentworthville NSW 2145.
+> **Demo concept** website designed and built for **Real Fresh Paratha** — 44 Station Street, Wentworthville NSW 2145.
 
 ## Quick Copy URL
 

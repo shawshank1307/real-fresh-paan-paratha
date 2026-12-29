@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import { RotateCcw } from 'lucide-react';
+import { MessageCircle, RotateCcw } from 'lucide-react';
 import { useActiveEffects } from '../config/effectsConfig';
 import { SHOP_INFO } from '../data/shopData';
 import { HeroScene3D } from './HeroScene3D';
@@ -95,7 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           <div className="relative z-10 mt-1 flex items-center justify-between gap-2 border-t border-[#8C7A5B]/35 pt-2.5">
             <p className="m-0 text-xs font-medium text-[#4F463D]">
-              {SHOP_INFO.dietaryBadge} · Fresh off the tawa
+              {SHOP_INFO.dietaryBadge} · {SHOP_INFO.googleRating}★ ({SHOP_INFO.googleReviewCount} Google reviews)
             </p>
 
             {flags.heroPhysicsDrop && (
@@ -143,11 +143,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <button
                 type="button"
                 onClick={onOpenOrder}
-                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-md bg-[#C8321E] px-7 py-3 text-base font-bold tracking-wide text-[#FFF8EB] transition-colors hover:bg-[#AE2816]"
+                className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-md bg-[#C8321E] px-6 py-3 text-base font-bold tracking-wide text-[#FFF8EB] transition-colors hover:bg-[#AE2816]"
               >
                 Order Now
               </button>
             </span>
+
+            <a
+              href={SHOP_INFO.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-pressable inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-[#14432A] bg-[#14432A] px-5 py-3 text-base font-bold text-[#FBF5E8] transition-colors hover:bg-[#0E311E]"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              <span>WhatsApp</span>
+            </a>
 
             <a
               href="#menu"
@@ -157,7 +167,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   onNavigateMenu();
                 }
               }}
-              className="btn-pressable inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#14432A]/45 bg-[#F6E7C8] px-6 py-3 text-base font-bold text-[#14432A] transition-colors hover:border-[#14432A] hover:bg-[#EFE2C6]"
+              className="btn-pressable inline-flex min-h-[48px] items-center justify-center rounded-md border border-[#14432A]/45 bg-[#F6E7C8] px-5 py-3 text-base font-bold text-[#14432A] transition-colors hover:border-[#14432A] hover:bg-[#EFE2C6]"
             >
               See Menu Board
             </a>
@@ -167,9 +177,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div>
               <dt className="font-bold text-[#14432A]">Shop Hours</dt>
               <dd className="m-0 mt-0.5 tabular-nums text-[#1D1A17]">
-                Mon–Thu &amp; Sun: 6:30 am – 11:00 pm
+                Mon – Sun (Open Daily)
                 <br />
-                Fri–Sat: 6:30 am – 11:30 pm
+                6:30 am – 11:00 pm
               </dd>
             </div>
             <div>

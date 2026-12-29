@@ -166,7 +166,8 @@ export const OurStorySection: React.FC = () => {
                         src={entry.photo}
                         alt={entry.photoAlt}
                         loading="lazy"
-                        className="aspect-[16/10] h-full w-full object-cover"
+                        style={{ aspectRatio: entry.photoAspect }}
+                        className="block w-full object-cover"
                       />
                     </figure>
                   )}

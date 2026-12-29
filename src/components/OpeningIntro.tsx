@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { SHOP_INFO } from '../data/shopData';
 
@@ -21,7 +21,7 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
     setDone(true);
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!enabled) {
       finishNow();
       return;
@@ -36,27 +36,27 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
         gsap.set(path, { strokeDasharray: pathLen, strokeDashoffset: pathLen });
       }
 
-      gsap.set('.intro-write-real', { clipPath: 'inset(0% 100% 0% 0%)' });
+      gsap.set('.intro-write-real', { clipPath: 'inset(0% 82% 0% 0%)' });
       gsap.set('.intro-write-fresh', { clipPath: 'inset(0% 100% 0% 0%)' });
-      gsap.set('.intro-leaf', { scale: 0.3, opacity: 0, transformOrigin: 'bottom left' });
-      gsap.set('.intro-coin', { scale: 0.2, rotation: -35, opacity: 0 });
-      gsap.set('.intro-sub-track', { opacity: 0, letterSpacing: '0.36em' });
-      gsap.set('.intro-address-line', { opacity: 0, y: 12 });
+      gsap.set('.intro-leaf', { scale: 0.4, opacity: 0, transformOrigin: 'bottom left' });
+      gsap.set('.intro-coin', { scale: 0.4, rotation: -20, opacity: 0 });
+      gsap.set('.intro-sub-track', { opacity: 0.25, letterSpacing: '0.28em' });
+      gsap.set('.intro-address-line', { opacity: 0.35, y: 6 });
 
       const tl = gsap.timeline({
         onComplete: finishNow,
       });
       tlRef.current = tl;
 
-      // 1. Hand-written calligraphic script sweep + golden signature underline stroke
+      // Fast, zero-blank handwritten sweep starting immediately at t=0
       tl.to(
         '.intro-write-real',
         {
           clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.72,
-          ease: 'power2.inOut',
+          duration: 0.36,
+          ease: 'power2.out',
         },
-        0.1,
+        0,
       );
 
       if (path) {
@@ -64,33 +64,32 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
           path,
           {
             strokeDashoffset: 0,
-            duration: 0.85,
-            ease: 'power2.inOut',
+            duration: 0.42,
+            ease: 'power2.out',
           },
-          0.16,
+          0.02,
         );
       }
 
-      // 2. Crisp "Fresh" wordmark sweeps in as ink pen passes center, leaves & coin settle organically
       tl.to(
         '.intro-write-fresh',
         {
           clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 0.56,
+          duration: 0.32,
           ease: 'power3.out',
         },
-        0.48,
+        0.16,
       )
         .to(
           '.intro-leaf',
           {
             scale: 1,
             opacity: 1,
-            duration: 0.45,
-            stagger: 0.08,
-            ease: 'back.out(1.7)',
+            duration: 0.26,
+            stagger: 0.05,
+            ease: 'back.out(1.6)',
           },
-          0.82,
+          0.32,
         )
         .to(
           '.intro-coin',
@@ -98,57 +97,60 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
             scale: 1,
             rotation: 0,
             opacity: 1,
-            duration: 0.48,
-            ease: 'back.out(1.6)',
+            duration: 0.26,
+            ease: 'back.out(1.5)',
           },
-          0.76,
+          0.3,
+        )
+        .to(
+          '.intro-sub-track',
+          {
+            opacity: 1,
+            letterSpacing: '0.22em',
+            duration: 0.26,
+            ease: 'power2.out',
+          },
+          0.38,
+        )
+        .to(
+          '.intro-address-line',
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.26,
+            stagger: 0.05,
+            ease: 'power2.out',
+          },
+          0.4,
         );
 
-      // 3. Signature sub-banner & Station Street address glide gently into focus
-      tl.to(
-        '.intro-sub-track',
-        {
-          opacity: 1,
-          letterSpacing: '0.24em',
-          duration: 0.52,
-          ease: 'power3.out',
-        },
-        0.92,
-      ).to(
-        '.intro-address-line',
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.52,
-          stagger: 0.1,
-          ease: 'power3.out',
-        },
-        1.05,
-      );
-
-      // 4. Silky reveal: start hero physics slightly early as signature lifts and forest veil fades softly
+      // Start hero physics right as the curtain lifts cleanly around ~1.25s total
       tl.to(
         '.intro-stage-content',
         {
-          y: -16,
+          y: -12,
           opacity: 0,
-          duration: 0.38,
+          duration: 0.24,
           ease: 'power2.in',
         },
-        1.98,
+        0.88,
       )
-        .call(() => {
-          if (!completedRef.current) onComplete();
-        }, [], 2.15)
+        .call(
+          () => {
+            if (!completedRef.current) onComplete();
+          },
+          [],
+          0.95,
+        )
         .to(
           rootRef.current,
           {
             opacity: 0,
-            scale: 1.02,
-            duration: 0.52,
+            scale: 1.015,
+            duration: 0.32,
             ease: 'power2.inOut',
           },
-          2.16,
+          0.95,
         );
     }, rootRef);
 
@@ -164,7 +166,7 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
     tlRef.current?.kill();
     gsap.to(rootRef.current, {
       opacity: 0,
-      duration: 0.22,
+      duration: 0.16,
       ease: 'power2.out',
       onComplete: finishNow,
     });
@@ -176,16 +178,15 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
     <div
       ref={rootRef}
       role="status"
-      aria-label="Opening signature showcase for Real Fresh Paan and Paratha"
+      aria-label="Opening signature showcase for Real Fresh Paratha"
       className="fixed inset-0 z-[60] flex flex-col items-center justify-center overflow-hidden bg-[#14432A] px-6 text-[#FBF5E8] will-change-[opacity,transform]"
     >
-      {/* Warm tawa & soft sakura ambient glow behind signature */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 46%, rgba(242, 178, 51, 0.16) 0%, rgba(244, 114, 150, 0.09) 36%, rgba(20, 67, 42, 0) 68%)',
+            'radial-gradient(circle at 50% 46%, rgba(242, 178, 51, 0.18) 0%, rgba(244, 114, 150, 0.09) 38%, rgba(20, 67, 42, 0) 70%)',
         }}
       />
 
@@ -198,7 +199,6 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
       </button>
 
       <div className="intro-stage-content relative z-10 flex max-w-xl flex-col items-center text-center">
-        {/* Hand-lettered freeform signature lockup (zero rectangular card box) */}
         <div className="relative inline-flex flex-col items-center">
           <div className="relative inline-flex items-baseline gap-2 sm:gap-3">
             <span
@@ -238,7 +238,6 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
             </span>
           </div>
 
-          {/* Ink-drawn signature flourish SVG stroke under "Real Fresh" */}
           <svg
             aria-hidden="true"
             viewBox="0 0 320 26"
@@ -254,7 +253,6 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
             />
           </svg>
 
-          {/* Paratha coin + sub-label */}
           <div className="mt-1 flex items-center gap-2.5">
             <svg
               aria-hidden="true"
@@ -266,17 +264,17 @@ export const OpeningIntro: React.FC<OpeningIntroProps> = ({ enabled, onComplete 
               <circle cx="12.5" cy="7.5" r="1" fill="#8C5318" />
               <circle cx="10" cy="13" r="1.3" fill="#8C5318" />
             </svg>
-            <span className="intro-sub-track text-xs font-bold uppercase text-[#F6E7C8] sm:text-sm">
-              PAAN &amp; PARATHA
+            <span className="intro-sub-track text-xs font-bold uppercase tracking-[0.22em] text-[#F6E7C8] sm:text-sm">
+              PARATHA
             </span>
           </div>
         </div>
 
-        <p className="intro-address-line m-0 mt-6 font-display text-2xl tracking-[-0.015em] text-[#F2B233] sm:text-3xl">
+        <p className="intro-address-line m-0 mt-5 font-display text-2xl tracking-[-0.015em] text-[#F2B233] sm:text-3xl">
           44 Station Street · Wentworthville
         </p>
 
-        <p className="intro-address-line m-0 mt-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6E7C8] sm:text-sm">
+        <p className="intro-address-line m-0 mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#F6E7C8] sm:text-sm">
           {SHOP_INFO.tagline}
         </p>
       </div>

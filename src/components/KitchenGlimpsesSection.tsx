@@ -26,7 +26,7 @@ export const KitchenGlimpsesSection: React.FC = () => {
 
     const ctx = gsap.context(() => {
       tiles.forEach((tile, index) => {
-        const shift = index % 2 === 0 ? -10 : 10;
+        const shift = index % 2 === 0 ? -8 : 8;
         gsap.fromTo(
           tile,
           { y: shift },
@@ -108,8 +108,8 @@ export const KitchenGlimpsesSection: React.FC = () => {
               Kitchen Glimpses
             </h2>
             <p className="m-0 mt-2 max-w-[54ch] text-base text-[#1D1A17]">
-              Unretouched snapshots from the Station Street counter, marigold-strung dining room,
-              and hot snack trays.
+              Genuine snapshots from the Station Street counter, marigold-strung dining room,
+              and hot snack trays — sized to each photo’s natural frame.
             </p>
           </div>
           <p className="m-0 text-sm font-medium text-[#4F463D]">
@@ -121,52 +121,41 @@ export const KitchenGlimpsesSection: React.FC = () => {
           ref={wallRef}
           onPointerMove={handleWallMouseMove}
           onPointerLeave={handleWallLeave}
-          className={`mt-8 grid grid-cols-1 gap-4 sm:auto-rows-[240px] sm:grid-cols-12 sm:gap-5 ${
+          className={`mt-8 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3 ${
             flags.galleryCustomCursor ? 'md:cursor-none' : ''
           }`}
         >
-          {KITCHEN_GLIMPSES.map((photo, index) => {
-            const layoutByIndex = [
-              'sm:col-span-6 sm:row-span-2',
-              'sm:col-span-3',
-              'sm:col-span-3',
-              'sm:col-span-6',
-              'sm:col-span-3',
-              'sm:col-span-3',
-              'sm:col-span-6',
-            ][index] ?? 'sm:col-span-4';
-
-            return (
-              <figure
-                key={photo.id}
-                className={`kitchen-depth-tile m-0 flex flex-col overflow-hidden rounded-lg border border-[#8C7A5B]/55 bg-[#FBF5E8] ${
-                  flags.layeredSoftShadows ? 'effect-photo-shadow' : ''
-                } ${layoutByIndex}`}
+          {KITCHEN_GLIMPSES.map((photo) => (
+            <figure
+              key={photo.id}
+              className={`kitchen-depth-tile m-0 mb-5 flex break-inside-avoid flex-col overflow-hidden rounded-lg border border-[#8C7A5B]/55 bg-[#FBF5E8] ${
+                flags.layeredSoftShadows ? 'effect-photo-shadow' : ''
+              }`}
+            >
+              <button
+                type="button"
+                onClick={(e) => {
+                  triggerRef.current = e.currentTarget;
+                  setSelectedPhoto(photo);
+                }}
+                aria-label={`View larger photo: ${photo.caption}`}
+                className={`block w-full overflow-hidden border-0 bg-transparent p-0 text-left ${
+                  flags.galleryCustomCursor ? 'md:cursor-none' : 'cursor-pointer'
+                }`}
               >
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    triggerRef.current = e.currentTarget;
-                    setSelectedPhoto(photo);
-                  }}
-                  aria-label={`View larger photo: ${photo.caption}`}
-                  className={`min-h-0 flex-1 overflow-hidden border-0 bg-transparent p-0 text-left ${
-                    flags.galleryCustomCursor ? 'md:cursor-none' : 'cursor-pointer'
-                  }`}
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    className="aspect-[16/10] h-full w-full object-cover sm:aspect-auto"
-                  />
-                </button>
-                <figcaption className="shrink-0 border-t border-[#8C7A5B]/25 px-3.5 py-2.5 text-sm font-semibold text-[#1D1A17]">
-                  {photo.caption}
-                </figcaption>
-              </figure>
-            );
-          })}
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  loading="lazy"
+                  style={{ aspectRatio: photo.aspectRatio }}
+                  className="block w-full object-cover"
+                />
+              </button>
+              <figcaption className="shrink-0 border-t border-[#8C7A5B]/25 px-3.5 py-2.5 text-sm font-semibold text-[#1D1A17]">
+                {photo.caption}
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
 

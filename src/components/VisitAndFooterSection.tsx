@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Clock, ExternalLink, MapPin, Phone } from 'lucide-react';
+import { Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useActiveEffects } from '../config/effectsConfig';
 import { SHOP_INFO } from '../data/shopData';
 import { BrandLogo } from './BrandLogo';
@@ -8,30 +8,27 @@ function getSydneyOpenStatus(): { open: boolean; label: string } {
   try {
     const parts = new Intl.DateTimeFormat('en-AU', {
       timeZone: 'Australia/Sydney',
-      weekday: 'short',
       hour: 'numeric',
       minute: 'numeric',
       hour12: false,
     }).formatToParts(new Date());
 
-    const weekday = parts.find((p) => p.type === 'weekday')?.value ?? 'Mon';
     const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '12');
     const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
     const mins = hour * 60 + minute;
 
-    const isFriSat = weekday === 'Fri' || weekday === 'Sat';
     const openMins = 6 * 60 + 30;
-    const closeMins = isFriSat ? 23 * 60 + 30 : 23 * 60;
+    const closeMins = 23 * 60;
     const isOpen = mins >= openMins && mins < closeMins;
 
     return {
       open: isOpen,
       label: isOpen
-        ? `Open now in Wentworthville · Closes ${isFriSat ? '11:30 pm' : '11:00 pm'}`
+        ? 'Open now in Wentworthville · Closes 11:00 pm'
         : 'Currently closed · Opens 6:30 am Sydney time',
     };
   } catch {
-    return { open: true, label: 'Open daily from 6:30 am' };
+    return { open: true, label: 'Open daily 6:30 am – 11:00 pm' };
   }
 }
 
@@ -61,6 +58,19 @@ export const VisitAndFooterSection: React.FC = () => {
     setSubmittedPreview(true);
   };
 
+  const whatsappCateringHref = useMemo(() => {
+    const msg = [
+      'Hi Real Fresh Paratha, catering enquiry from your site:',
+      `Name: ${name.trim()}`,
+      `Contact: ${contact.trim()}`,
+      guests.trim() ? `Guests / Date: ${guests.trim()}` : null,
+      `Dishes: ${notes.trim()}`,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return `https://wa.me/61420643258?text=${encodeURIComponent(msg)}`;
+  }, [name, contact, guests, notes]);
+
   return (
     <>
       <section
@@ -79,7 +89,7 @@ export const VisitAndFooterSection: React.FC = () => {
             </h2>
             <p className="m-0 mt-2 text-base text-[#1D1A17]">
               Right across Station Street in Wentworthville — walk in for hot parathas off the
-              tawa, call ahead for pickup, or order through Uber Eats and DoorDash.
+              tawa, message on WhatsApp, call ahead for pickup, or open Google’s delivery links.
             </p>
           </div>
 
@@ -109,7 +119,7 @@ export const VisitAndFooterSection: React.FC = () => {
                       rel="noopener noreferrer"
                       className="mt-1 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#14432A] underline hover:text-[#825300]"
                     >
-                      Open Google Maps directions
+                      Open Google Maps ({SHOP_INFO.googleRating}★ · {SHOP_INFO.googleReviewCount} reviews)
                       <ExternalLink size={14} aria-hidden="true" />
                     </a>
                   </div>
@@ -133,13 +143,24 @@ export const VisitAndFooterSection: React.FC = () => {
                 <div className="flex items-start gap-3">
                   <Phone size={20} className="mt-1 shrink-0 text-[#14432A]" aria-hidden="true" />
                   <div>
-                    <h3 className="m-0 font-display text-xl text-[#14432A]">Call the Counter</h3>
-                    <a
-                      href={SHOP_INFO.phoneHref}
-                      className="mt-0.5 inline-flex min-h-[44px] items-center text-lg font-bold tabular-nums text-[#14432A] underline decoration-[#825300]/70 hover:text-[#825300]"
-                    >
-                      {SHOP_INFO.phoneDisplay}
-                    </a>
+                    <h3 className="m-0 font-display text-xl text-[#14432A]">Call or WhatsApp</h3>
+                    <div className="mt-1 flex flex-wrap items-center gap-4">
+                      <a
+                        href={SHOP_INFO.phoneHref}
+                        className="inline-flex min-h-[44px] items-center text-lg font-bold tabular-nums text-[#14432A] underline decoration-[#825300]/70 hover:text-[#825300]"
+                      >
+                        {SHOP_INFO.phoneDisplay}
+                      </a>
+                      <a
+                        href={SHOP_INFO.whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-bold text-[#14432A] underline hover:text-[#825300]"
+                      >
+                        <MessageCircle size={15} aria-hidden="true" />
+                        <span>Message on WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -177,9 +198,9 @@ export const VisitAndFooterSection: React.FC = () => {
 
                   <circle cx="220" cy="132" r="18" fill="#F2B233" fillOpacity="0.35" />
                   <circle cx="220" cy="132" r="8" fill="#C8321E" stroke="#FBF5E8" strokeWidth="2.5" />
-                  <rect x="242" y="114" width="176" height="38" rx="4" fill="#FBF5E8" stroke="#14432A" strokeWidth="1.4" />
+                  <rect x="242" y="114" width="194" height="38" rx="4" fill="#FBF5E8" stroke="#14432A" strokeWidth="1.4" />
                   <text x="252" y="130" fill="#14432A" fontSize="12" fontWeight="700" fontFamily="Karla, sans-serif">
-                    Real Fresh · 44 Station St
+                    Real Fresh Paratha · 44 Station St
                   </text>
                   <text x="252" y="145" fill="#4F463D" fontSize="10.5" fontFamily="Karla, sans-serif">
                     -33.8087°, 150.9721° · NSW 2145
@@ -200,21 +221,21 @@ export const VisitAndFooterSection: React.FC = () => {
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <a
-                  href={SHOP_INFO.uberEatsUrl}
+                  href={SHOP_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-pressable inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[#C8321E] px-4 py-3 text-sm font-bold text-[#FFF8EB] transition-colors hover:bg-[#AE2816]"
                 >
-                  <span>Order on Uber Eats</span>
-                  <ExternalLink size={16} aria-hidden="true" />
+                  <MessageCircle size={16} aria-hidden="true" />
+                  <span>Order on WhatsApp</span>
                 </a>
                 <a
-                  href={SHOP_INFO.doorDashUrl}
+                  href={SHOP_INFO.googleOrderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-pressable inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-[#C8321E] px-4 py-3 text-sm font-bold text-[#FFF8EB] transition-colors hover:bg-[#AE2816]"
+                  className="btn-pressable inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md border border-[#14432A] bg-[#14432A] px-4 py-3 text-sm font-bold text-[#FBF5E8] transition-colors hover:bg-[#0E311E]"
                 >
-                  <span>Order on DoorDash</span>
+                  <span>Uber Eats &amp; DoorDash AU</span>
                   <ExternalLink size={16} aria-hidden="true" />
                 </a>
               </div>
@@ -226,7 +247,8 @@ export const VisitAndFooterSection: React.FC = () => {
               </h3>
               <p className="m-0 mt-2 text-base text-[#1D1A17]">
                 Need trays of hot samosas, vada pav, live chaat or curries for a birthday, temple
-                gathering or office lunch around Wentworthville? Leave your details below or ring{' '}
+                gathering or office lunch around Wentworthville? Fill this in to send straight on
+                WhatsApp or ring{' '}
                 <a
                   href={SHOP_INFO.phoneHref}
                   className="font-bold text-[#14432A] underline"
@@ -256,23 +278,34 @@ export const VisitAndFooterSection: React.FC = () => {
                   className="mt-5 rounded-md border border-[#14432A] bg-[#14432A] p-5 text-[#FBF5E8]"
                 >
                   <h4 className="m-0 font-display text-xl text-[#F2B233]">
-                    Demo Enquiry Ready
+                    Ready to Send to Real Fresh Paratha
                   </h4>
                   <p className="m-0 mt-2 text-sm leading-relaxed text-[#FBF5E8]">
-                    Thanks, {name}. Because this is a demo concept website with no live backend
-                    connected, your enquiry has not been sent automatically. Please call{' '}
+                    Thanks, {name}. Tap below to open WhatsApp with your party tray note pre-filled,
+                    or call{' '}
                     <a href={SHOP_INFO.phoneHref} className="font-bold text-[#F2B233] underline">
                       {SHOP_INFO.phoneDisplay}
                     </a>{' '}
-                    directly so the shop can confirm availability.
+                    directly.
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmittedPreview(false)}
-                    className="mt-4 inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-[#FBF5E8]/40 px-4 py-2 text-sm font-semibold text-[#FBF5E8] hover:border-[#F2B233] hover:text-[#F2B233]"
-                  >
-                    Edit enquiry details
-                  </button>
+                  <div className="mt-4 flex flex-wrap gap-3">
+                    <a
+                      href={whatsappCateringHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-pressable inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#F2B233] px-4 py-2 text-sm font-bold text-[#1D1A17] hover:bg-[#e1a327]"
+                    >
+                      <MessageCircle size={16} aria-hidden="true" />
+                      <span>Send via WhatsApp</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setSubmittedPreview(false)}
+                      className="inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-[#FBF5E8]/40 px-4 py-2 text-sm font-semibold text-[#FBF5E8] hover:border-[#F2B233] hover:text-[#F2B233]"
+                    >
+                      Edit enquiry details
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form noValidate onSubmit={handleEnquirySubmit} className="mt-5 flex flex-col gap-4">
@@ -337,10 +370,10 @@ export const VisitAndFooterSection: React.FC = () => {
                     type="submit"
                     className="inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-md bg-[#14432A] px-6 py-3 text-base font-bold text-[#FBF5E8] transition-colors hover:bg-[#0E311E]"
                   >
-                    Preview Catering Enquiry
+                    Prepare Catering Enquiry
                   </button>
                   <p className="m-0 text-xs text-[#4F463D]">
-                    Demo concept preview only — nothing is sent to a server. Call {SHOP_INFO.phoneDisplay} to confirm real orders.
+                    Opens ready for WhatsApp or pickup confirmation via {SHOP_INFO.phoneDisplay}.
                   </p>
                 </form>
               )}
@@ -370,7 +403,7 @@ export const VisitAndFooterSection: React.FC = () => {
             </p>
             <p className="m-0 mt-1">
               Built exclusively from genuine shop photography and verified Station Street menu
-              prices. Placeholder notices mark unconfirmed owner history and counter-priced drinks.
+              prices for Real Fresh Paratha ({SHOP_INFO.googleRating}★ · {SHOP_INFO.googleReviewCount} Google reviews).
             </p>
           </div>
         </div>

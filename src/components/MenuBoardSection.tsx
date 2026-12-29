@@ -43,7 +43,8 @@ const BestSellerPhotoTilt: React.FC<{
   layeredShadows: boolean;
   src: string;
   alt: string;
-}> = ({ enabled, zoomEnabled, layeredShadows, src, alt }) => {
+  aspectRatio?: string;
+}> = ({ enabled, zoomEnabled, layeredShadows, src, alt, aspectRatio = '4 / 3' }) => {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const [tapZoomed, setTapZoomed] = useState(false);
 
@@ -81,7 +82,8 @@ const BestSellerPhotoTilt: React.FC<{
         src={src}
         alt={alt}
         loading="lazy"
-        className="block h-14 w-20 object-cover"
+        style={{ aspectRatio }}
+        className="block w-24 object-cover sm:w-28"
       />
     </div>
   );
@@ -131,7 +133,8 @@ const BoardColumn: React.FC<{
               src={group.photo}
               alt={group.photoAlt}
               loading="lazy"
-              className="aspect-[16/10] h-full w-full object-cover"
+              style={{ aspectRatio: group.photoAspect }}
+              className="block w-full object-cover"
             />
           </figure>
           <p className="m-0 mt-3 text-sm leading-relaxed text-[#4F463D]">{group.subtitle}</p>
@@ -194,6 +197,7 @@ const BoardColumn: React.FC<{
                         layeredShadows={layeredShadows}
                         src={item.image}
                         alt={item.name}
+                        aspectRatio={item.imageAspect}
                       />
                     )}
                     {item.note && (

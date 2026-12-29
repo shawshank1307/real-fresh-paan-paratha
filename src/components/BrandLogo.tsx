@@ -6,7 +6,7 @@ interface BrandLogoProps {
 
 /**
  * Custom typographic wordmark faithfully styled after the real storefront & menu banner
- * ("Real Fresh — PAAN & PARATHA") using self-hosted Kaushan Script + Yatra One + Karla,
+ * ("Real Fresh — PARATHA") using self-hosted Kaushan Script + Yatra One + Karla,
  * replacing cropped raster logos with razor-sharp typography & vector paan/paratha accents.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
@@ -83,7 +83,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
         </span>
       </span>
 
-      {/* Bottom Row: Tiny golden paratha tawa badge + "PAAN & PARATHA" + amber rule */}
+      {/* Bottom Row: Tiny golden paratha tawa badge + "PARATHA" + amber rule */}
       <span className="mt-0.5 flex w-full items-center gap-1.5">
         <svg
           aria-hidden="true"
@@ -101,12 +101,12 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({ variant = 'header' }) => {
             variant === 'intro'
               ? 'text-xs tracking-[0.22em] sm:text-sm'
               : isCompact
-                ? 'text-[10px] tracking-[0.16em] sm:text-[11px]'
-                : 'text-xs tracking-[0.18em]'
+                ? 'text-[10px] tracking-[0.18em] sm:text-[11px]'
+                : 'text-xs tracking-[0.2em]'
           }`}
           style={{ color: subInk }}
         >
-          PAAN &amp; PARATHA
+          PARATHA
         </span>
 
         <span

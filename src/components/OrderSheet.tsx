@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ExternalLink, Phone, X } from 'lucide-react';
+import { ExternalLink, MessageCircle, Phone, X } from 'lucide-react';
 import { SHOP_INFO } from '../data/shopData';
 
 interface OrderSheetProps {
@@ -74,10 +74,10 @@ export const OrderSheet: React.FC<OrderSheetProps> = ({ open, onClose }) => {
         <div className="flex items-start justify-between gap-4 border-b border-[#8C7A5B]/35 pb-4">
           <div>
             <h2 id="order-sheet-title" className="m-0 text-2xl text-[#14432A]">
-              Order from Real Fresh
+              Order from Real Fresh Paratha
             </h2>
             <p className="m-0 mt-1 text-sm text-[#4F463D]">
-              Choose delivery on Uber Eats or DoorDash, or call the shop for pickup at{' '}
+              Message on WhatsApp, call the counter for pickup, or open delivery options at{' '}
               {SHOP_INFO.shortAddress}.
             </p>
           </div>
@@ -94,23 +94,13 @@ export const OrderSheet: React.FC<OrderSheetProps> = ({ open, onClose }) => {
         <div className="mt-5 flex flex-col gap-3">
           <a
             ref={firstActionRef}
-            href={SHOP_INFO.uberEatsUrl}
+            href={SHOP_INFO.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="btn-pressable flex min-h-[52px] items-center justify-between rounded-md bg-[#C8321E] px-5 py-3 text-base font-bold text-[#FFF8EB] transition-colors hover:bg-[#AE2816]"
           >
-            <span>Order on Uber Eats</span>
-            <ExternalLink size={18} aria-hidden="true" />
-          </a>
-
-          <a
-            href={SHOP_INFO.doorDashUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-pressable flex min-h-[52px] items-center justify-between rounded-md bg-[#C8321E] px-5 py-3 text-base font-bold text-[#FFF8EB] transition-colors hover:bg-[#AE2816]"
-          >
-            <span>Order on DoorDash</span>
-            <ExternalLink size={18} aria-hidden="true" />
+            <span>Order on WhatsApp</span>
+            <MessageCircle size={18} aria-hidden="true" />
           </a>
 
           <a
@@ -120,10 +110,20 @@ export const OrderSheet: React.FC<OrderSheetProps> = ({ open, onClose }) => {
             <span>Call Pickup: {SHOP_INFO.phoneDisplay}</span>
             <Phone size={18} aria-hidden="true" />
           </a>
+
+          <a
+            href={SHOP_INFO.googleOrderUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-pressable flex min-h-[52px] items-center justify-between rounded-md border border-[#14432A]/45 bg-[#F6E7C8] px-5 py-3 text-base font-bold text-[#14432A] transition-colors hover:border-[#14432A] hover:bg-[#EFE2C6]"
+          >
+            <span>Uber Eats &amp; DoorDash AU (via Google)</span>
+            <ExternalLink size={18} aria-hidden="true" />
+          </a>
         </div>
 
         <p className="m-0 mt-4 text-xs text-[#4F463D]">
-          Demo concept note: buttons open the verified Real Fresh delivery storefronts or phone dialer — no fake checkout is simulated here.
+          44 Station Street, Wentworthville NSW 2145 · Open daily 6:30 am – 11:00 pm.
         </p>
       </div>
     </div>

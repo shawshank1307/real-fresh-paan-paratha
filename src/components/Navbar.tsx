@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu as MenuIcon, X } from 'lucide-react';
+import { Menu as MenuIcon, MessageCircle, X } from 'lucide-react';
 import { SHOP_INFO } from '../data/shopData';
 import { BrandLogo } from './BrandLogo';
 
@@ -30,20 +30,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenOrder, onNavigateSection }
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#8C7A5B]/35 bg-[#FBF5E8]">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <a
-            href="#top"
-            onClick={(e) => handleLinkClick(e, '#top')}
-            className="flex min-h-[44px] items-center py-0.5 focus-visible:outline-2 focus-visible:outline-[#14432A]"
-            aria-label={`${SHOP_INFO.name} home`}
-          >
-            <BrandLogo variant="header" />
-          </a>
-          <span className="inline-flex shrink-0 items-center rounded border border-[#8C7A5B]/60 bg-[#EFE2C6] px-2 py-0.5 text-xs font-semibold tracking-wide text-[#14432A]">
-            Demo concept
-          </span>
-        </div>
+      <div className="border-b border-[#14432A]/20 bg-[#14432A] px-3 py-1.5 text-center text-xs font-semibold tracking-wide text-[#FBF5E8]">
+        <span className="text-[#F2B233]">Demo concept</span> · Built for Real Fresh Paratha, 44 Station St, Wentworthville
+      </div>
+
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+        <a
+          href="#top"
+          onClick={(e) => handleLinkClick(e, '#top')}
+          className="flex min-h-[44px] items-center py-0.5 focus-visible:outline-2 focus-visible:outline-[#14432A]"
+          aria-label={`${SHOP_INFO.name} home`}
+        >
+          <BrandLogo variant="header" />
+        </a>
 
         <nav
           aria-label="Primary navigation"
@@ -62,6 +61,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenOrder, onNavigateSection }
         </nav>
 
         <div className="flex items-center gap-2">
+          <a
+            href={SHOP_INFO.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-pressable hidden min-h-[44px] items-center justify-center gap-1.5 rounded-md border border-[#14432A]/45 bg-[#F6E7C8] px-3.5 py-2 text-sm font-bold text-[#14432A] transition-colors hover:border-[#14432A] hover:bg-[#EFE2C6] sm:inline-flex"
+          >
+            <MessageCircle size={16} aria-hidden="true" />
+            <span>WhatsApp</span>
+          </a>
+
           <button
             type="button"
             onClick={onOpenOrder}
